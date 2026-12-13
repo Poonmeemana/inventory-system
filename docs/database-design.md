@@ -109,7 +109,7 @@ Categories and suppliers are not written by procedures: `repository.py` inserts 
 
 The stock ledger: one row per quantity change, recording **what** changed and **when**. It does not record **who** made the change, because the app has no user accounts.
 
-Rows are add-only **by convention**: no code path updates or deletes them, but no trigger or database permission prevents it.
+Rows are add-only: no code path updates or deletes them. The deployed API's user (`database/app_user.sql`) has no permission to do so. Locally the app connects as `sa`, so there it is only a convention.
 
 | Column | Type | Null | Default | Notes |
 |---|---|---|---|---|
@@ -177,7 +177,7 @@ stateDiagram-v2
     end note
 ```
 
-A soft-deleted product keeps its SKU, so that SKU cannot be given to a new product (see Known limitations in the README).
+A soft-deleted product keeps its SKU, so that SKU cannot be given to a new product.
 
 ## Inside `sp_IssueStock`
 
