@@ -17,6 +17,22 @@ A full-stack stock management app that never sells more than it has, keeps a his
 
 The MCP server and the n8n alerts run locally; they are not part of the live demo.
 
+## What the MCP server can do
+
+[MCP](https://modelcontextprotocol.io) is a standard way to give AI assistants tools. This server lets Claude work with the inventory in plain language:
+
+| You ask | What Claude does | Minimum role |
+|---|---|---|
+| "How many staplers do we have?" | Searches products and reads the current stock | viewer |
+| "Why did the stock drop?" | Reads the product's stock history, with times and reasons | viewer |
+| "What should we reorder?" | Runs the low-stock report. Value by category and top issued are available too | viewer |
+| "Issue 2 staplers for the meeting room" | Proposes the change, shows stock before → after, and applies it after you say yes | clerk |
+| "Who changed stock through Claude today?" | Reads the audit log of every tool call | manager |
+
+A proposed change works once and expires after 10 minutes. It is refused if the stock has changed since you saw it. Claude can't add, edit or delete products; that stays in the web app.
+
+See [docs/mcp-server.md](docs/mcp-server.md) for all 12 tools and how to connect Claude Code.
+
 ## Architecture
 
 ```mermaid
